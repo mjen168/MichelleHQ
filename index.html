@@ -15,115 +15,123 @@
       <div>
         <p class="eyebrow" id="dayLabel">TODAY</p>
         <h1 id="greeting">Good morning, Michelle</h1>
+        <p class="subtitle">A calm place to see the whole picture—and choose the next piece.</p>
       </div>
       <div class="top-meta">
-        <div class="meta-card">
-          <span class="meta-label">Date</span>
-          <strong id="dateText"></strong>
-        </div>
-        <div class="meta-card">
-          <span class="meta-label">Season</span>
-          <strong id="seasonText">Summer</strong>
-        </div>
-        <button class="icon-button" id="settingsBtn" aria-label="Open settings">⚙</button>
+        <div class="meta-card"><span>Date</span><strong id="dateText"></strong></div>
+        <div class="meta-card"><span>Waiting</span><strong id="waitingCount">0</strong></div>
+        <button class="icon-button" id="settingsBtn" aria-label="Settings">⚙</button>
       </div>
     </header>
 
-    <main class="dashboard">
-      <section class="card morning-card">
-        <div class="card-heading">
-          <div>
-            <p class="eyebrow">MORNING WITH ARDEN</p>
-            <h2>A gentle start</h2>
+    <main>
+      <section class="hero-grid">
+        <article class="card morning-card">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">MORNING WITH ARDEN</p>
+              <h2>A gentle start</h2>
+            </div>
+            <div class="button-row">
+              <button class="text-button" id="archiveBtn">Archive</button>
+              <button class="text-button" id="editMorningBtn">Edit</button>
+            </div>
           </div>
-          <button class="text-button" data-edit="morning">Edit</button>
-        </div>
 
-        <div class="scripture-block">
-          <span class="section-kicker">Today’s scripture</span>
-          <h3 id="scriptureRef">Isaiah 40:31</h3>
-          <p id="scriptureText">Those who hope in the Lord will renew their strength.</p>
-        </div>
-
-        <div class="reflection">
-          <span class="section-kicker">Reflection</span>
-          <p id="reflectionText">You do not have to carry the whole week today. Choose the next faithful step, then let that be enough.</p>
-        </div>
-
-        <div class="morning-grid">
-          <div class="mini-panel">
-            <span>💬 Quote</span>
-            <p id="quoteText">“Great things are done by a series of small things brought together.”</p>
+          <div class="scripture-block">
+            <span class="section-kicker">Today’s scripture</span>
+            <h3 id="scriptureRef"></h3>
+            <p id="scriptureText"></p>
           </div>
-          <div class="mini-panel">
-            <span>✨ Fun fact</span>
-            <p id="factText">A group of flamingos is called a flamboyance.</p>
+
+          <div class="reflection">
+            <span class="section-kicker">Reflection</span>
+            <p id="reflectionText"></p>
           </div>
-        </div>
+
+          <div class="morning-mini-grid">
+            <div class="mini-panel"><span>💬 Quote</span><p id="quoteText"></p></div>
+            <div class="mini-panel"><span>✨ Fun fact</span><p id="factText"></p></div>
+            <div class="mini-panel"><span>❤️ One truth</span><p id="truthText"></p></div>
+            <div class="mini-panel"><span>🙏 Prayer</span><p id="prayerText"></p></div>
+          </div>
+        </article>
+
+        <article class="card focus-card">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">TODAY’S FOCUS</p>
+              <h2>Big Three</h2>
+            </div>
+            <button class="text-button" id="resetBigThreeBtn">Reset</button>
+          </div>
+          <p class="support-copy">These are today’s wins—not your whole workload.</p>
+          <div id="bigThreeList" class="stack-list"></div>
+          <button class="secondary-button full" id="chooseFromTasksBtn">Choose from tasks</button>
+        </article>
       </section>
 
-      <section class="card agenda-card">
+      <section class="card todo-card">
         <div class="card-heading">
           <div>
-            <p class="eyebrow">TODAY</p>
-            <h2>Agenda</h2>
+            <p class="eyebrow">RADAR</p>
+            <h2>Everything Waiting</h2>
           </div>
-          <button class="text-button" id="addAgendaBtn">+ Add</button>
+          <button class="primary-button" id="addTaskBtn">+ Add task</button>
         </div>
-        <div id="agendaList" class="agenda-list"></div>
-        <div class="empty-state" id="agendaEmpty">Nothing scheduled here yet.</div>
+        <div class="task-toolbar">
+          <input id="taskSearch" placeholder="Search tasks..." />
+          <select id="taskFilter">
+            <option value="all">All categories</option>
+          </select>
+          <label class="checkbox-label"><input type="checkbox" id="showCompleted"> Show completed</label>
+        </div>
+        <div id="taskGroups" class="task-groups"></div>
       </section>
 
-      <section class="card priorities-card">
-        <div class="card-heading">
-          <div>
-            <p class="eyebrow">FOCUS</p>
-            <h2>Top three</h2>
+      <section class="split-grid">
+        <article class="card projects-card">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">BUILDING</p>
+              <h2>Current Projects</h2>
+            </div>
+            <button class="text-button" id="addProjectBtn">+ Add</button>
           </div>
-          <button class="text-button" id="resetPrioritiesBtn">Reset</button>
-        </div>
-        <div id="priorityList" class="priority-list"></div>
+          <div id="projectList" class="project-grid"></div>
+        </article>
+
+        <article class="card parking-card">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">SOMEDAY</p>
+              <h2>Parking Lot</h2>
+            </div>
+            <button class="text-button" id="addIdeaBtn">+ Add</button>
+          </div>
+          <p class="support-copy">Ideas live here until they’re ready to become projects.</p>
+          <div id="ideaList" class="idea-list"></div>
+        </article>
       </section>
 
-      <section class="card quick-card">
-        <div class="card-heading">
-          <div>
-            <p class="eyebrow">MICHELLE HQ</p>
-            <h2>Quick spaces</h2>
-          </div>
-        </div>
-        <div class="quick-grid">
-          <button class="quick-link" data-space="Notes"><span>✍️</span><strong>Write</strong><small>Notes & brain dumps</small></button>
-          <button class="quick-link" data-space="Faith"><span>📖</span><strong>Study</strong><small>Faith & reflection</small></button>
-          <button class="quick-link" data-space="Girl Scouts"><span>🌿</span><strong>Girl Scouts</strong><small>Meetings & ideas</small></button>
-          <button class="quick-link" data-space="Homeschool"><span>🍎</span><strong>Homeschool</strong><small>Kids & learning</small></button>
-          <button class="quick-link" data-space="Work"><span>🛠️</span><strong>Work</strong><small>Systems & projects</small></button>
-          <button class="quick-link" data-space="Adventure"><span>🧭</span><strong>Adventure</strong><small>Trips & exploring</small></button>
-        </div>
-      </section>
-
-      <section class="card capture-card">
+      <section class="card evening-card">
         <div>
-          <p class="eyebrow">QUICK CAPTURE</p>
-          <h2>What is on your mind?</h2>
+          <p class="eyebrow">EVENING REFLECTION</p>
+          <h2>How did today feel?</h2>
         </div>
-        <textarea id="captureText" placeholder="A thought, task, question, or idea..."></textarea>
-        <div class="capture-actions">
-          <span id="saveStatus">Saved on this device</span>
-          <button class="primary-button" id="saveCaptureBtn">Save note</button>
+        <textarea id="eveningText" placeholder="A win, a hard thing, something you noticed, or what you want to carry into tomorrow..."></textarea>
+        <div class="evening-actions">
+          <span id="eveningStatus">Saved on this device</span>
+          <button class="primary-button" id="saveEveningBtn">Save reflection</button>
         </div>
-        <div id="savedNotes" class="saved-notes"></div>
       </section>
     </main>
   </div>
 
-  <dialog id="editDialog">
-    <form method="dialog" class="dialog-card" id="editForm">
+  <dialog id="formDialog">
+    <form method="dialog" class="dialog-card" id="dialogForm">
       <div class="card-heading">
-        <div>
-          <p class="eyebrow">EDIT</p>
-          <h2 id="dialogTitle">Update</h2>
-        </div>
+        <div><p class="eyebrow">MICHELLE HQ</p><h2 id="dialogTitle">Update</h2></div>
         <button class="icon-button" value="cancel" aria-label="Close">✕</button>
       </div>
       <div id="dialogFields"></div>
@@ -134,21 +142,13 @@
     </form>
   </dialog>
 
-  <dialog id="spaceDialog">
-    <div class="dialog-card">
+  <dialog id="archiveDialog">
+    <div class="dialog-card wide">
       <div class="card-heading">
-        <div>
-          <p class="eyebrow">SPACE</p>
-          <h2 id="spaceTitle">Notes</h2>
-        </div>
-        <button class="icon-button" id="closeSpaceBtn" aria-label="Close">✕</button>
+        <div><p class="eyebrow">HISTORY</p><h2>Morning Archive</h2></div>
+        <button class="icon-button" id="closeArchiveBtn">✕</button>
       </div>
-      <p class="space-copy" id="spaceCopy"></p>
-      <textarea id="spaceText" placeholder="Use this as a simple offline notebook..."></textarea>
-      <div class="dialog-actions">
-        <span id="spaceStatus">Saved on this device</span>
-        <button class="primary-button" id="saveSpaceBtn">Save</button>
-      </div>
+      <div id="archiveList" class="archive-list"></div>
     </div>
   </dialog>
 
